@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>12/27 (日) 嘉人有約</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts：台北黑體風格粗黑體 (Noto Sans TC 800/950) 與圓潤粗體 (Zen Maru Gothic) -->
+    <meta name="description" content="12/27 (日) 嘉人有約">
+    <meta property="og:title" content="一日相聚 幸福相伴">
+    <meta property="og:description" content="12/27">
+    <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <meta property="og:image" content="https://shutuee.github.io/FD_1227/IMG_2235.png">
+  <style>
+    :root {
+      /* 依據手機螢幕寬度流體自適應基準字級（320px~480px 皆清晰好讀不破版） */
+      --base-font-size: clamp(16.5px, 4.6vw, 20px);
+      --bg-cream: #F6F4EA;
+      --green-dark: #254618;
+      --green-pill: #5E7D41;
+      --green-soft: #E5EDD9;
+      --yellow-soft: #FDF0CE;
+      --blue-soft: #DFEFFB;
+      --purple-soft: #EDE3F6;
+      --reminder-bg: #EFEBD8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #E7E3D5;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #28361E;
+      margin: 0;
+      padding: 0;
+      line-height: 1.55;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* 手機版置中主容器（全寬自適應，支援 iPhone 底部安全區） */
+    .mobile-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-cream);
+      box-shadow: 0 12px 40px rgba(37, 70, 24, 0.12);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* 主標題台北黑體風格（流體字級，各種手機皆不溢出） */
+    .title-handwritten {
+      font-family: 'Taipei Sans TC Beta', 'Taipei Sans TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.15rem, 11vw, 3rem);
+      color: #234715;
+      letter-spacing: 0.03em;
+      -webkit-text-stroke: 4px #FFFFFF;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 3px 6px rgba(20, 42, 12, 0.28))
+              drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
+    }
+
+    /* 頂部風景橫幅區（高度隨手機視窗彈性調整） */
+    .hero-banner {
+      position: relative;
+      height: clamp(295px, 42vh, 345px);
+      overflow: hidden;
+      background-color: #8FC865;
+      flex-shrink: 0;
+    }
+
+    /* 實景照片放大裁切右下角浮水印 */
+    .hero-photo-layer {
+      position: absolute;
+      inset: 0;
+      width: 118%;
+      height: 118%;
+      left: -6%;
+      top: -4%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    /* 主頁四大按鈕卡片還原圖片雙層弧形設計 */
+    .menu-card {
+      position: relative;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 6px 18px rgba(45, 65, 30, 0.08);
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+    .menu-card:active {
+      transform: scale(0.96);
+      box-shadow: 0 3px 10px rgba(45, 65, 30, 0.12);
+    }
+    .menu-card-top {
+      height: clamp(88px, 13vh, 108px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding-top: 4px;
+    }
+    .menu-card-curve {
+      position: relative;
+      background: #FFFFFF;
+      margin-top: -16px;
+      border-top-left-radius: 50% 20px;
+      border-top-right-radius: 50% 20px;
+      padding: 10px 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .menu-card-title {
+      font-size: clamp(1.08rem, 4.8vw, 1.28rem);
+      white-space: nowrap;
+    }
+
+    /* 柔和淡入動畫 */
+    .page-animate {
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 隱藏捲軸但保留滑動 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 輸入框與按鈕長輩友善點擊區 */
+    input, textarea, select {
+      font-size: 1rem !important;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app" class="mobile-shell">
+  <!-- 由 JavaScript 動態渲染 -->
+</div>
+
+<!-- 側邊快速選單抽屜 -->
+<div id="drawer-overlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/45 z-40 hidden transition-opacity"></div>
+<aside id="drawer-panel" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] bg-[#F6F4EA] z-50 transform -translate-x-full transition-transform duration-250 ease-out shadow-2xl flex flex-col p-5">
+  <div class="flex items-center justify-between pb-4 border-b-2 border-[#E2DEC9]">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-[#5E7D41] text-white text-sm font-bold">12/27 (日)</span>
+      <h2 class="text-xl font-black text-[#254618] mt-1">嘉人有約</h2>
+    </div>
+    <button onclick="toggleDrawer(false)" class="w-11 h-11 rounded-full bg-white text-[#254618] shadow flex items-center justify-center text-2xl font-bold" aria-label="關閉選單">✕</button>
+  </div>
+
+  <nav class="flex-1 py-4 space-y-2.5 overflow-y-auto">
+    <button onclick="navigate('home'); toggleDrawer(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white shadow-xs text-[#254618] font-bold text-lg active:scale-95 transition">
+      <span class="text-2xl">🏡</span> 回到首頁
+    </button>
+    <button onclick="navigate('itinerary'); toggleDrawer(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#E5EDD9] text-[#254618] font-bold text-lg active:scale-95 transition">
+      <span class="text-2xl">🗓️</span> 活動行程
+    </button>
+    <button onclick="navigate('participants'); toggleDrawer(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FDF0CE] text-[#5C4312] font-bold text-lg active:scale-95 transition">
+      <span class="text-2xl">👨‍👩‍👧‍👦</span> 參加人數
+    </button>
+    <button onclick="navigate('weather'); toggleDrawer(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#DFEFFB] text-[#1D4B6E] font-bold text-lg active:scale-95 transition">
+      <span class="text-2xl">⛅</span> 天氣預報
+    </button>
+    <button onclick="navigate('packing'); toggleDrawer(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#EDE3F6] text-[#4A2E66] font-bold text-lg active:scale-95 transition">
+      <span class="text-2xl">🎒</span> 攜帶物品
+    </button>
+  </nav>
+
+  <div class="pt-3 border-t-2 border-[#E2DEC9] space-y-2.5">
+    <button onclick="copySummaryToClipboard(); toggleDrawer(false);" class="w-full py-3.5 px-4 rounded-2xl bg-[#5E7D41] text-white font-bold text-base shadow flex items-center justify-center gap-2 active:scale-95 transition">
+      <span>📋</span> 複製行程與人數傳群組
+    </button>
+    <button onclick="resetAllData(); toggleDrawer(false);" class="w-full py-3 px-4 rounded-2xl bg-white text-gray-500 font-bold text-sm border border-gray-200 active:scale-95 transition">
+      ↺ 恢復預設資料
+    </button>
+  </div>
+</aside>
+
+<!-- 提示訊息 Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#254618] text-white px-5 py-3 rounded-full shadow-xl text-base font-bold opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+  已儲存更新！
+</div>
+
+<script>
+  // ==================== 預設資料設定（嚴格不使用「家」字） ====================
+  const STORAGE_KEY = 'happy_gathering_1227_v7';
+
+  const DEFAULT_DATA = {
+    dateLabel: '12/27 (日)',
+    mainTitle: '嘉人有約',
+    subTitle: '一日相聚 幸福相伴',
+    reminderText: '整體時間都有預留一些彈性，讓大家可以慢慢走、不用趕行程，若有太長的空檔時間，當天大家依實際狀況隨時調整。',
+    footerBlessing: '期待與您共度美好的一天！',
+    itinerary: [
+      {
+        id: 'it-1',
+        time: '09:00',
+        title: '開心出發',
+        note: '以光O為出發點，「不含中途休息站」的估算。\n若考量長輩如廁及休息需求，建議再提早約 15 分鐘出發。'
+      },
+      {
+        id: 'it-2',
+        time: '10:15～10:25',
+        title: '抵達愛情大草原停車場集合',
+        note: '※ 集合後步行前往涼亭。'
+      },
+      {
+        id: 'it-3',
+        time: '11:00',
+        title: '全民健康操',
+        note: '活動筋骨、舒展身心，一起動一動！'
+      },
+      {
+        id: 'it-4',
+        time: '11:30',
+        title: '午餐時光・歡聚聊天',
+        note: '涼亭享用豐盛午餐，輕鬆話家常。'
+      },
+      {
+        id: 'it-5',
+        time: '13:30',
+        title: '團康活動',
+        note: '老少咸宜趣味互動時光。'
+      },
+      {
+        id: 'it-6',
+        time: '14:00',
+        title: '園區自由散步 或 欣欣水泥森活園參觀',
+        note: '可於草原悠閒散步拍照，或前往對面欣欣水泥森活園參觀（門票 $50）。'
+      },
+      {
+        id: 'it-7',
+        time: '15:30',
+        title: '集合出發，前往彌陀寺',
+        note: '車程約 20 分鐘。'
+      },
+      {
+        id: 'it-8',
+        time: '15:50',
+        title: '抵達彌陀寺',
+        note: '下車稍作整隊休息。'
+      },
+      {
+        id: 'it-9',
+        time: '15:50～17:00',
+        title: '彌陀寺參觀',
+        note: '漫步清幽古剎、欣賞山林景致。'
+      },
+      {
+        id: 'it-10',
+        time: '17:10',
+        title: '出發前往波尼塔香草花園蔬食養生餐廳',
+        note: '車程約 5 分鐘，享用健康美味晚餐。'
+      }
+    ],
+    // 六個單位：光O、莊、杜、高、謝、許（絕不加「家」字）
+    groups: [
+      { id: 'g-1', name: '光O', adults: 2, children: 0, note: '' },
+      { id: 'g-2', name: '莊', adults: 2, children: 0, note: '' },
+      { id: 'g-3', name: '杜', adults: 2, children: 0, note: '' },
+      { id: 'g-4', name: '高', adults: 2, children: 0, note: '' },
+      { id: 'g-5', name: '謝', adults: 2, children: 0, note: '' },
+      { id: 'g-6', name: '許', adults: 2, children: 0, note: '' }
+    ],
+    weather: {
+      location: '愛情大草原／彌陀寺',
+      date: '12/27 (週日)',
+      condition: '晴朗無雲',
+      tempHigh: '23',
+      tempLow: '15',
+      rainProb: '10',
+      clothingTip: '白天溫暖適合草地活動，16:00 後轉涼，建議採「洋蔥式穿法」，隨身攜帶防風保暖外套。',
+      periods: [
+        { time: '上午出發', clock: '09:00 - 12:00', icon: '☀️', temp: '17° → 22°', desc: '晴朗微涼' },
+        { time: '午後草原', clock: '12:00 - 16:00', icon: '⛅', temp: '23° → 20°', desc: '多雲時晴' },
+        { time: '傍晚', clock: '16:00 以後', icon: '🌤️', temp: '18° → 15°', desc: '轉為涼意' }
+      ]
+    },
+    packingByGroup: {
+      'g-1': [
+        { id: 'p1-1', text: '個人常備藥品與健保卡', checked: true },
+        { id: 'p1-2', text: '保溫瓶（裝溫熱開水）', checked: true },
+        { id: 'p1-3', text: '防風保暖外套、遮陽帽', checked: false },
+        { id: 'p1-4', text: '野餐墊或輕便折疊椅', checked: false }
+      ],
+      'g-2': [
+        { id: 'p2-1', text: '個人常備藥品與健保卡', checked: true },
+        { id: 'p2-2', text: '保溫瓶與環保餐具', checked: false },
+        { id: 'p2-3', text: '保暖外套與好走的運動鞋', checked: false }
+      ],
+      'g-3': [
+        { id: 'p3-1', text: '個人常備藥品與健保卡', checked: true },
+        { id: 'p3-2', text: '保溫瓶、濕紙巾與衛生紙', checked: false },
+        { id: 'p3-3', text: '保暖外套', checked: false }
+      ],
+      'g-4': [
+        { id: 'p4-1', text: '個人常備藥品與健保卡', checked: true },
+        { id: 'p4-2', text: '保溫瓶與防曬用品', checked: false },
+        { id: 'p4-3', text: '保暖外套', checked: false }
+      ],
+      'g-5': [
+        { id: 'p5-1', text: '個人常備藥品與健保卡', checked: true },
+        { id: 'p5-2', text: '保溫瓶與小點心', checked: false },
+        { id: 'p5-3', text: '保暖外套', checked: false }
+      ],
+      'g-6': [
+        { id: 'p6-1', text: '個人常備藥品與健保卡', checked: true },
+        { id: 'p6-2', text: '保溫瓶與折疊傘', checked: false },
+        { id: 'p6-3', text: '保暖外套', checked: false }
+      ]
+    },
+    commonSuggestions: [
+      '野餐墊',
+      '椅子',
+      '餅乾',
+      '飲料'
+    ]
+  };
+
+  // ==================== 狀態與本地儲存管理 ====================
+  let appData = loadData();
+  let currentTab = 'home';
+  let activePackingGroupId = 'g-1';
+  let editingItineraryId = null;
+  let editingWeather = false;
+  let editingReminder = false;
+  let weatherFetching = false;
+
+  // ==================== 自動同步嘉義番路（愛情大草原／彌陀寺）最新氣象資料 ====================
+  function mapWeatherCodeToZh(code) {
+    if (code === 0) return '晴朗無雲';
+    if (code === 1 || code === 2) return '晴時多雲';
+    if (code === 3) return '多雲時陰';
+    if (code >= 45 && code <= 48) return '山區薄霧';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '局部短雨';
+    return '晴時多雲';
+  }
+
+  function mapWeatherCodeToIcon(code) {
+    if (code === 0) return '☀️';
+    if (code === 1 || code === 2) return '⛅';
+    if (code === 3) return '☁️';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️';
+    return '🌤️';
+  }
+
+  async function syncCwaLiveWeather(manual = false) {
+    if (weatherFetching) return;
+    weatherFetching = true;
+    if (manual && currentTab === 'weather') render();
+
+    try {
+      // 嘉義縣番路鄉（牛埔仔愛情大草原／彌陀寺座標：23.438, 120.578）
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=23.438&longitude=120.578&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=temperature_2m,weather_code&timezone=Asia%2FTaipei&forecast_days=14';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Network error');
+      const data = await res.json();
+
+      if (data && data.daily && data.daily.time) {
+        let idx = data.daily.time.findIndex(d => d.endsWith('-12-27'));
+        if (idx === -1) idx = 0;
+
+        const tMax = Math.round(data.daily.temperature_2m_max[idx]);
+        const tMin = Math.round(data.daily.temperature_2m_min[idx]);
+        const rain = data.daily.precipitation_probability_max[idx] ?? 10;
+        const wCode = data.daily.weather_code[idx] ?? 2;
+
+        appData.weather.tempHigh = String(tMax);
+        appData.weather.tempLow = String(tMin);
+        appData.weather.rainProb = String(rain);
+        appData.weather.condition = mapWeatherCodeToZh(wCode);
+
+        if (data.hourly && data.hourly.time) {
+          const targetDateStr = data.daily.time[idx];
+          const getHourTemp = (hStr) => {
+            const hIdx = data.hourly.time.indexOf(`${targetDateStr}T${hStr}`);
+            return hIdx !== -1 ? Math.round(data.hourly.temperature_2m[hIdx]) : null;
+          };
+          const getHourCode = (hStr) => {
+            const hIdx = data.hourly.time.indexOf(`${targetDateStr}T${hStr}`);
+            return hIdx !== -1 ? data.hourly.weather_code[hIdx] : wCode;
+          };
+
+          const t09 = getHourTemp('09:00') ?? (tMin + 2);
+          const t12 = getHourTemp('12:00') ?? (tMax - 1);
+          const t15 = getHourTemp('15:00') ?? tMax;
+          const t17 = getHourTemp('17:00') ?? (tMin + 3);
+          const t19 = getHourTemp('19:00') ?? tMin;
+
+          appData.weather.periods = [
+            {
+              time: '上午出發',
+              clock: '09:00 - 12:00',
+              icon: mapWeatherCodeToIcon(getHourCode('09:00')),
+              temp: `${t09}° → ${t12}°`,
+              desc: '晴朗微涼'
+            },
+            {
+              time: '午後草原',
+              clock: '12:00 - 16:00',
+              icon: mapWeatherCodeToIcon(getHourCode('14:00')),
+              temp: `${t12}° → ${t15}°`,
+              desc: mapWeatherCodeToZh(getHourCode('14:00'))
+            },
+            {
+              time: '傍晚',
+              clock: '16:00 以後',
+              icon: mapWeatherCodeToIcon(getHourCode('17:00')),
+              temp: `${t17}° → ${t19}°`,
+              desc: '轉為涼意'
+            }
+          ];
+        }
+
+        saveData(manual ? '已更新嘉義番路最新氣象！' : '');
+      }
+    } catch (err) {
+      if (manual) showToast('目前離線，顯示已儲存預報');
+    } finally {
+      weatherFetching = false;
+      if (currentTab === 'weather') render();
+    }
+  }
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return { ...DEFAULT_DATA, ...parsed };
+      }
+    } catch (e) {
+      console.warn('讀取儲存資料失敗', e);
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function saveData(msg = '已自動儲存！') {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      if (msg) showToast(msg);
+    } catch (e) {
+      console.warn('儲存資料失敗', e);
+    }
+  }
+
+  function resetAllData() {
+    if (confirm('確定要將所有行程、人數與物品清單恢復為初始設定嗎？')) {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      editingItineraryId = null;
+      editingWeather = false;
+      editingReminder = false;
+      render();
+      showToast('已恢復為預設內容');
+    }
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0');
+    }, 2000);
+  }
+
+  function toggleDrawer(open) {
+    const overlay = document.getElementById('drawer-overlay');
+    const panel = document.getElementById('drawer-panel');
+    if (open) {
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('-translate-x-full');
+      });
+    } else {
+      panel.classList.add('-translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 240);
+    }
+  }
+
+  function navigate(tab) {
+    currentTab = tab;
+    editingItineraryId = null;
+    editingWeather = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tab === 'weather') {
+      syncCwaLiveWeather(false);
+    }
+  }
+
+  // ==================== 計算人數總計 ====================
+  function getTotals() {
+    let totalAdults = 0;
+    let totalChildren = 0;
+    appData.groups.forEach(g => {
+      totalAdults += Number(g.adults) || 0;
+      totalChildren += Number(g.children) || 0;
+    });
+    return {
+      adults: totalAdults,
+      children: totalChildren,
+      all: totalAdults + totalChildren
+    };
+  }
+
+  // ==================== 複製摘要文字至剪貼簿 ====================
+  function copySummaryToClipboard() {
+    const totals = getTotals();
+    let lines = [];
+    lines.push(`📅 ${appData.dateLabel} 主題：${appData.mainTitle}`);
+    lines.push(`（${appData.subTitle}）`);
+    lines.push('');
+    lines.push('【活動行程】');
+    appData.itinerary.forEach(item => {
+      lines.push(`• ${item.time} ${item.title}`);
+      if (item.note && item.note.trim()) {
+        lines.push(`  ${item.note.replace(/\n/g, '\n  ')}`);
+      }
+    });
+    lines.push('');
+    lines.push(`【參加人數】總計 ${totals.all} 人（大人 ${totals.adults} 位、童 ${totals.children} 位）`);
+    appData.groups.forEach(g => {
+      const sub = (Number(g.adults) || 0) + (Number(g.children) || 0);
+      const noteStr = g.note ? `（${g.note}）` : '';
+      lines.push(`• ${g.name}：大人 ${g.adults}、童 ${g.children}（共 ${sub} 人）${noteStr}`);
+    });
+    lines.push('');
+    lines.push(`※ ${appData.reminderText}`);
+
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已複製行程與人數，可直接貼上群組！');
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已複製行程與人數！');
+  }
+
+  // ==================== 子頁面頂部導覽列 ====================
+  function renderSubHeader(title, emoji, bgClass, textClass) {
+    return `
+      <div class="sticky top-0 z-30 ${bgClass} ${textClass} px-3 sm:px-4 py-3 shadow-sm flex items-center justify-between gap-1.5 border-b border-black/5">
+        <button onclick="navigate('home')" class="flex items-center gap-1 bg-white/95 hover:bg-white text-[#254618] font-black px-3 sm:px-4 py-2 rounded-2xl shadow-sm active:scale-95 transition text-base sm:text-lg whitespace-nowrap shrink-0">
+          <span class="text-lg sm:text-xl">‹</span> 回首頁
+        </button>
+        <div class="font-black text-lg sm:text-xl tracking-wide truncate text-center">
+          <span>${title}</span>
+        </div>
+        <button onclick="copySummaryToClipboard()" class="bg-white/90 hover:bg-white text-[#254618] font-bold px-3 sm:px-3.5 py-2 rounded-2xl shadow-sm active:scale-95 transition text-sm sm:text-base whitespace-nowrap shrink-0" title="複製分享">
+          分享
+        </button>
+      </div>
+    `;
+  }
+
+  // ==================== 1. 首頁總覽（單張愛情大草原實景封面 + 台北黑體主標題與米白副標膠囊） ====================
+  function renderHomeView() {
+    return `
+      <div class="page-animate">
+        <!-- 頂部愛情大草原實景照片橫幅 -->
+        <header class="hero-banner">
+          <!-- 預覽備援風景層 + 實景照片 -->
+          <div class="absolute inset-0">
+            <svg id="hero-fallback-scenery" class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 480 350" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="realSkyGrad" x1="0" y1="0" x2="0.15" y2="1">
+                  <stop offset="0%" stop-color="#1E62D0"/>
+                  <stop offset="55%" stop-color="#69A7F0"/>
+                  <stop offset="100%" stop-color="#CBE3FA"/>
+                </linearGradient>
+                <linearGradient id="farMtnGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3C6B43"/>
+                  <stop offset="100%" stop-color="#274E2E"/>
+                </linearGradient>
+                <linearGradient id="grassSlopeGrad" x1="0" y1="0" x2="0.6" y2="1">
+                  <stop offset="0%" stop-color="#8CD242"/>
+                  <stop offset="55%" stop-color="#6DB828"/>
+                  <stop offset="100%" stop-color="#569E18"/>
+                </linearGradient>
+                <linearGradient id="pondWaterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6A7C58"/>
+                  <stop offset="50%" stop-color="#4A5D3B"/>
+                  <stop offset="100%" stop-color="#8FA47A"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="220" fill="url(#realSkyGrad)"/>
+              <g fill="#FFFFFF" opacity="0.95">
+                <circle cx="150" cy="68" r="46"/><circle cx="195" cy="56" r="56"/><circle cx="248" cy="64" r="52"/>
+                <circle cx="295" cy="78" r="44"/><circle cx="105" cy="96" r="36"/><circle cx="340" cy="96" r="38"/>
+                <rect x="85" y="75" width="275" height="65" rx="30"/>
+              </g>
+              <g fill="#D7E3F0" opacity="0.65">
+                <ellipse cx="220" cy="118" rx="125" ry="26"/>
+              </g>
+              <path d="M0 175 L88 128 L138 145 L210 135 L292 102 L385 136 L480 124 L480 215 L0 215 Z" fill="url(#farMtnGrad)"/>
+              <path d="M0 185 Q130 198 245 205 Q370 195 480 188 L480 350 L0 350 Z" fill="url(#grassSlopeGrad)"/>
+              <ellipse cx="268" cy="245" rx="95" ry="26" fill="url(#pondWaterGrad)"/>
+              <g stroke="#9D8C72" stroke-width="3.2" stroke-linecap="round" fill="none">
+                <path d="M138 220 Q162 246 218 265 Q292 268 388 242"/>
+                <line x1="152" y1="222" x2="152" y2="236"/><line x1="178" y1="238" x2="178" y2="253"/>
+                <line x1="215" y1="252" x2="215" y2="269"/><line x1="258" y1="256" x2="258" y2="272"/>
+                <line x1="305" y1="252" x2="305" y2="268"/><line x1="352" y1="242" x2="352" y2="258"/>
+              </g>
+              <g fill="#2A4D1D">
+                <circle cx="24" cy="155" r="38"/><circle cx="52" cy="172" r="30"/><circle cx="115" cy="175" r="24"/>
+                <circle cx="435" cy="115" r="56"/><circle cx="468" cy="158" r="52"/><circle cx="408" cy="162" r="42"/>
+                <rect x="422" y="175" width="7" height="105" fill="#3B2E1E"/>
+                <rect x="448" y="185" width="8" height="115" fill="#3B2E1E"/>
+              </g>
+            </svg>
+            <img
+              src="IMG_0587_5.webp"
+              alt="愛情大草原公園實景"
+              class="hero-photo-layer"
+              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='IMG_0587_4.webp';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='IMG_0587.webp';}else{this.style.display='none';}"
+            />
+          </div>
+
+          <!-- 頂部左側漢堡選單 -->
+          <div class="relative z-20 flex items-center justify-between px-4 pt-4">
+            <button onclick="toggleDrawer(true)" class="w-12 h-12 rounded-2xl bg-black/25 hover:bg-black/35 backdrop-blur-xs text-white flex items-center justify-center transition active:scale-90" aria-label="開啟選單">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 日期膠囊 + 台北黑體主標題 + 米白副標膠囊 -->
+          <div class="relative z-20 flex flex-col items-center text-center px-3 pt-1">
+            <!-- 日期綠色膠囊 -->
+            <div class="inline-flex items-center gap-1.5 bg-[#5E7D41] text-white font-black px-4 py-1 rounded-full shadow-md text-base sm:text-lg tracking-wide">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>${appData.dateLabel}</span>
+            </div>
+
+            <!-- 主標題（台北黑體風格 + 左側黃色三道小光芒） -->
+            <div class="relative mt-2 inline-block px-2 py-0.5 max-w-full">
+              <div class="absolute inset-0 bg-white/65 blur-xl rounded-full pointer-events-none"></div>
+              <svg class="w-6 h-6 sm:w-8 sm:h-8 text-[#F7DC6F] absolute -left-3 sm:-left-5 -top-2.5 z-10" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+                <line x1="8" y1="22" x2="2" y2="18"/>
+                <line x1="15" y1="14" x2="11" y2="6"/>
+                <line x1="24" y1="11" x2="23" y2="3"/>
+              </svg>
+              <h1 class="relative z-10 title-handwritten tracking-widest leading-tight select-none whitespace-nowrap">
+                ${appData.mainTitle}
+              </h1>
+            </div>
+
+            <!-- 半透明米白膠囊副標題 -->
+            <div class="mt-1.5 inline-block bg-[#F7F4E8]/90 backdrop-blur-xs text-[#2E3D22] font-bold px-4 sm:px-5 py-1 rounded-full shadow-xs text-[0.88rem] sm:text-[0.95rem] tracking-wider sm:tracking-widest max-w-[92vw] truncate">
+              ${appData.subTitle}
+            </div>
+          </div>
+
+          <!-- 底部米白波浪銜接 -->
+          <svg class="absolute bottom-0 left-0 w-full h-11 z-10 pointer-events-none" viewBox="0 0 480 48" preserveAspectRatio="none">
+            <path d="M0 30 Q120 4 255 24 T480 18 L480 48 L0 48 Z" fill="#F6F4EA"/>
+          </svg>
+        </header>
+
+        <!-- 主體 2x2 按鈕卡片與貼心提醒 -->
+        <main class="px-3.5 sm:px-4 pt-2 pb-6 space-y-3 flex-1">
+          <!-- 2x2 功能大按鈕網格 -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <!-- 按鈕 1：活動行程 -->
+            <button onclick="navigate('itinerary')" class="menu-card text-center">
+              <div class="menu-card-top bg-[#E4EDD7]">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 96 96" fill="none">
+                  <rect x="20" y="22" width="46" height="44" rx="9" fill="#FFFFFF" stroke="#3D6326" stroke-width="4"/>
+                  <path d="M20 31C20 26.0294 24.0294 22 29 22H57C61.9706 22 66 26.0294 66 31V36H20V31Z" fill="#6D9B45" stroke="#3D6326" stroke-width="4"/>
+                  <rect x="30" y="15" width="5" height="12" rx="2.5" fill="#FFFFFF" stroke="#3D6326" stroke-width="3"/>
+                  <rect x="51" y="15" width="5" height="12" rx="2.5" fill="#FFFFFF" stroke="#3D6326" stroke-width="3"/>
+                  <rect x="29" y="43" width="6" height="6" rx="1.5" fill="#4D7731"/>
+                  <rect x="40" y="43" width="6" height="6" rx="1.5" fill="#4D7731"/>
+                  <rect x="51" y="43" width="6" height="6" rx="1.5" fill="#4D7731"/>
+                  <rect x="29" y="53" width="6" height="6" rx="1.5" fill="#4D7731"/>
+                  <rect x="40" y="53" width="6" height="6" rx="1.5" fill="#4D7731"/>
+                  <rect x="51" y="53" width="6" height="6" rx="1.5" fill="#84B356" stroke="#3D6326" stroke-width="2"/>
+                  <path d="M68 68C73 58 77 50 83 44" stroke="#5D873B" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M74 55C69 51 67 45 71 41C76 42 78 48 74 55Z" fill="#77A34E"/>
+                  <path d="M77 52C82 47 89 47 91 52C87 56 81 56 77 52Z" fill="#77A34E"/>
+                </svg>
+              </div>
+              <div class="menu-card-curve">
+                <span class="menu-card-title font-black text-[#263C1A]">活動行程</span>
+                <span class="text-lg sm:text-xl font-black text-[#658847]">›</span>
+              </div>
+            </button>
+
+            <!-- 按鈕 2：參加人數 -->
+            <button onclick="navigate('participants')" class="menu-card text-center">
+              <div class="menu-card-top bg-[#FDF0CF]">
+                <svg class="w-20 h-16 sm:w-24 sm:h-20" viewBox="0 0 108 92" fill="none">
+                  <circle cx="31" cy="36" r="8" fill="#FFFFFF" stroke="#855822" stroke-width="3.6"/>
+                  <path d="M18 62C18 53.5 23.8 48 31 48C38.2 48 44 53.5 44 62" fill="#FFFFFF" stroke="#855822" stroke-width="3.6" stroke-linecap="round"/>
+                  <circle cx="77" cy="36" r="8" fill="#FFFFFF" stroke="#855822" stroke-width="3.6"/>
+                  <path d="M64 62C64 53.5 69.8 48 77 48C84.2 48 90 53.5 90 62" fill="#FFFFFF" stroke="#855822" stroke-width="3.6" stroke-linecap="round"/>
+                  <circle cx="54" cy="31" r="10" fill="#FFFFFF" stroke="#855822" stroke-width="3.8"/>
+                  <path d="M36 64C36 53.5 44 46 54 46C64 46 72 53.5 72 64Z" fill="#FFFFFF" stroke="#855822" stroke-width="3.8" stroke-linejoin="round"/>
+                  <line x1="87" y1="21" x2="91" y2="14" stroke="#E5B742" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="92" y1="27" x2="99" y2="23" stroke="#E5B742" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="93" y1="34" x2="100" y2="35" stroke="#E5B742" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="menu-card-curve">
+                <span class="menu-card-title font-black text-[#263C1A]">參加人數</span>
+                <span class="text-lg sm:text-xl font-black text-[#9E7537]">›</span>
+              </div>
+            </button>
+
+            <!-- 按鈕 3：天氣預報 -->
+            <button onclick="navigate('weather')" class="menu-card text-center">
+              <div class="menu-card-top bg-[#DFEFFB]">
+                <svg class="w-20 h-16 sm:w-24 sm:h-20" viewBox="0 0 104 92" fill="none">
+                  <circle cx="40" cy="37" r="14" fill="#F6C344"/>
+                  <g stroke="#F6C344" stroke-width="3.5" stroke-linecap="round">
+                    <line x1="40" y1="15" x2="40" y2="19"/>
+                    <line x1="24" y1="21" x2="27" y2="24"/>
+                    <line x1="18" y1="37" x2="22" y2="37"/>
+                    <line x1="24" y1="53" x2="27" y2="50"/>
+                    <line x1="56" y1="21" x2="53" y2="24"/>
+                  </g>
+                  <path d="M52 57H79C84.5 57 89 52.7 89 47.5C89 42.6 85.1 38.6 80.2 38.1C78.7 31.8 73 27 66.2 27C58.8 27 52.7 32.5 51.9 39.7" fill="#FFFFFF" stroke="#75A5CA" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M35 64H69C75.6 64 81 58.8 81 52.5C81 46.5 76.2 41.6 70.2 41.1C68.3 33.6 61.4 28 53.2 28C43.6 28 35.8 35.5 35.5 44.9C30.1 45.6 26 50.1 26 55.5C26 60.2 30 64 35 64Z" fill="#FFFFFF" stroke="#4D84B4" stroke-width="3.8" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="menu-card-curve">
+                <span class="menu-card-title font-black text-[#263C1A]">天氣預報</span>
+                <span class="text-lg sm:text-xl font-black text-[#588BB8]">›</span>
+              </div>
+            </button>
+
+            <!-- 按鈕 4：攜帶物品 -->
+            <button onclick="navigate('packing')" class="menu-card text-center">
+              <div class="menu-card-top bg-[#EDE3F6]">
+                <svg class="w-20 h-16 sm:w-24 sm:h-20" viewBox="0 0 104 92" fill="none">
+                  <path d="M39 24V20C39 16.7 41.7 14 45 14H51C54.3 14 57 16.7 57 20V24" stroke="#456530" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="25" y="34" width="8" height="24" rx="4" fill="#DCE6CE" stroke="#456530" stroke-width="3.5"/>
+                  <rect x="63" y="34" width="8" height="24" rx="4" fill="#DCE6CE" stroke="#456530" stroke-width="3.5"/>
+                  <rect x="30" y="23" width="36" height="42" rx="12" fill="#EBF1E1" stroke="#456530" stroke-width="3.8"/>
+                  <rect x="37" y="42" width="22" height="17" rx="5" fill="#DCE6CE" stroke="#456530" stroke-width="3.4"/>
+                  <line x1="37" y1="49" x2="59" y2="49" stroke="#456530" stroke-width="3.2"/>
+                  <path d="M74 63C79 53 83 45 89 39" stroke="#5D873B" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M80 50C75 46 73 40 77 36C82 37 84 43 80 50Z" fill="#77A34E"/>
+                  <path d="M83 47C88 42 95 42 97 47C93 51 87 51 83 47Z" fill="#77A34E"/>
+                </svg>
+              </div>
+              <div class="menu-card-curve">
+                <span class="menu-card-title font-black text-[#263C1A]">攜帶物品</span>
+                <span class="text-lg sm:text-xl font-black text-[#6D8D52]">›</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- 貼心提醒區塊（精巧緊湊高度） -->
+          <section class="relative bg-[#EFEBD9] rounded-[22px] px-4 py-3 border-2 border-[#E3DEC6] shadow-xs overflow-hidden">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                <svg class="w-7 h-7 text-[#3C6627] shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 17H14L25 10V30L14 23H8C6.9 23 6 22.1 6 21V19C6 17.9 6.9 17 8 17Z" fill="#FFFFFF"/>
+                  <path d="M12 23L14.5 31H18L16 23"/>
+                  <line x1="30" y1="15" x2="34" y2="13"/>
+                  <line x1="31" y1="20" x2="36" y2="20"/>
+                  <line x1="30" y1="25" x2="34" y2="27"/>
+                </svg>
+                <span class="bg-[#6D8F4E] text-white font-black px-3 py-0.5 rounded-full text-base tracking-wide shadow-2xs">
+                  貼心提醒
+                </span>
+              </div>
+              <button onclick="toggleReminderEdit()" class="text-xs font-bold text-[#3C6627] bg-white/80 px-3 py-1 rounded-full border border-[#C9D4B8] active:scale-95">
+                ${editingReminder ? '完成' : '編輯'}
+              </button>
+            </div>
+
+            ${editingReminder ? `
+              <textarea
+                id="reminder-textarea"
+                rows="3"
+                class="w-full p-2.5 rounded-xl bg-white border-2 border-[#6D8F4E] text-[#28361E] font-bold text-sm leading-relaxed focus:outline-none"
+                onchange="updateReminderText(this.value)"
+              >${appData.reminderText}</textarea>
+            ` : `
+              <p class="text-[#28361E] font-bold text-[0.94rem] leading-[1.5] pl-0.5 pr-3">
+                ${appData.reminderText}
+              </p>
+            `}
+
+            <svg class="w-8 h-9 text-[#8BB168] opacity-50 absolute -bottom-1 left-1.5 pointer-events-none" viewBox="0 0 44 48" fill="none">
+              <path d="M10 46C14 32 20 20 30 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M17 31C11 28 8 22 12 18C17 19 20 25 17 31Z" fill="currentColor"/>
+              <path d="M22 23C17 19 15 13 19 9C24 11 26 17 22 23Z" fill="currentColor"/>
+              <path d="M21 28C27 25 34 26 36 31C31 34 25 33 21 28Z" fill="currentColor"/>
+            </svg>
+
+            <svg class="w-8 h-8 absolute bottom-1.5 right-2 pointer-events-none" viewBox="0 0 44 44" fill="none">
+              <path d="M20 34C20 34 9 26.5 9 19.5C9 16 11.8 13.5 15 13.5C17.2 13.5 19.1 14.8 20 16.5C20.9 14.8 22.8 13.5 25 13.5C28.2 13.5 31 16 31 19.5C31 26.5 20 34 20 34Z" stroke="#99B368" stroke-width="2.6" stroke-linejoin="round"/>
+              <line x1="28" y1="9" x2="31" y2="5" stroke="#E6BF4E" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="33" y1="12" x2="38" y2="10" stroke="#E6BF4E" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="34" y1="17" x2="39" y2="18" stroke="#E6BF4E" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </section>
+
+          <!-- 底部祝福膠囊 -->
+          <footer class="bg-[#DCE6CE] rounded-full py-2.5 px-4 flex items-center justify-center gap-2.5 text-[#2B461B] font-black text-base shadow-2xs">
+            <span>🌿</span>
+            <span>${appData.footerBlessing}</span>
+            <span class="text-[#6D944B]">♡</span>
+          </footer>
+        </main>
+      </div>
+    `;
+  }
+
+  function toggleReminderEdit() {
+    editingReminder = !editingReminder;
+    render();
+  }
+
+  function updateReminderText(val) {
+    appData.reminderText = val;
+    saveData('已更新貼心提醒！');
+  }
+
+  // ==================== 2. 活動行程分頁（可完整編輯） ====================
+  function renderItineraryView() {
+    return `
+      <div class="page-animate flex-1 flex flex-col">
+        ${renderSubHeader('活動行程', '🗓️', 'bg-[#E4EDD7]', 'text-[#254618]')}
+
+        <main class="p-4 space-y-4 flex-1 pb-10">
+          <!-- 出發重要提醒橫幅 -->
+          <div class="bg-[#FFF8E4] border-2 border-[#EDD591] rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center gap-2 font-black text-[#785112] text-lg mb-1">
+              <span>🚐</span>
+              <span>出發集合小叮嚀</span>
+            </div>
+            <p class="text-[#4F3913] font-bold text-base leading-relaxed">
+              09:00 光O出發；若考量長輩如廁休息，建議提早 <span class="text-[#B84A14] underline decoration-2">15 分鐘</span> 出發。
+            </p>
+          </div>
+
+          <!-- 時間軸行程列表 -->
+          <div class="space-y-3.5">
+            ${appData.itinerary.map((item, idx) => {
+              const isEditing = editingItineraryId === item.id;
+              return `
+                <div class="bg-white rounded-3xl p-4 shadow-sm border-2 ${isEditing ? 'border-[#5E7D41]' : 'border-[#E6ECDC]'}">
+                  ${isEditing ? `
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="font-black text-[#4B6E30] text-base">編輯第 ${idx + 1} 項行程</span>
+                        <button onclick="deleteItineraryItem('${item.id}')" class="text-red-600 bg-red-50 px-3 py-1.5 rounded-xl font-bold text-sm">🗑️ 刪除此項</button>
+                      </div>
+                      <div>
+                        <label class="block text-sm font-bold text-gray-600 mb-1">時間區段</label>
+                        <input id="edit-time-${item.id}" type="text" value="${escapeHtml(item.time)}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 font-black text-[#254618]" />
+                      </div>
+                      <div>
+                        <label class="block text-sm font-bold text-gray-600 mb-1">行程標題</label>
+                        <input id="edit-title-${item.id}" type="text" value="${escapeHtml(item.title)}" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 font-black text-[#254618]" />
+                      </div>
+                      <div>
+                        <label class="block text-sm font-bold text-gray-600 mb-1">詳細說明／備註</label>
+                        <textarea id="edit-note-${item.id}" rows="3" style="font-size: 0.85rem !important;" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 font-bold text-gray-700 leading-relaxed">${escapeHtml(item.note)}</textarea>
+                      </div>
+                      <div class="flex gap-2.5 pt-1">
+                        <button onclick="saveItineraryItem('${item.id}')" class="flex-1 py-3 rounded-2xl bg-[#5E7D41] text-white font-black text-lg shadow">✓ 儲存</button>
+                        <button onclick="cancelEditItinerary()" class="px-5 py-3 rounded-2xl bg-gray-100 text-gray-700 font-bold text-base">取消</button>
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="inline-flex items-center bg-[#E6F0D8] text-[#2B4E1B] font-black px-3.5 py-1 rounded-full text-base">
+                        <span>${escapeHtml(item.time)}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        ${getItineraryMapUrl(item) ? `
+                          <a href="${getItineraryMapUrl(item)}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white border border-gray-200 text-gray-600 flex items-center justify-center active:scale-90 transition shadow-2xs" title="開啟 Google 地圖導航" aria-label="開啟 Google 地圖導航">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                          </a>
+                        ` : ''}
+                        <button onclick="startEditItinerary('${item.id}')" class="px-3.5 h-9 rounded-xl bg-[#F3F6EE] text-[#3F6326] font-bold text-sm flex items-center justify-center active:scale-90">
+                          編輯
+                        </button>
+                      </div>
+                    </div>
+                    <h3 class="text-xl font-black text-[#223618] mt-2.5 leading-snug">${escapeHtml(item.title)}</h3>
+                    ${item.note ? `<p class="text-[#4B5843] font-bold text-sm mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(item.note)}</p>` : ''}
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 新增行程按鈕 -->
+          <button onclick="addNewItineraryItem()" class="w-full py-4 rounded-2xl bg-white border-2 border-dashed border-[#6D944B] text-[#3B5E22] font-black text-lg flex items-center justify-center gap-2 shadow-xs active:scale-98 transition">
+            <span class="text-2xl">＋</span> 新增一筆行程項目
+          </button>
+        </main>
+      </div>
+    `;
+  }
+
+  function startEditItinerary(id) {
+    editingItineraryId = id;
+    render();
+  }
+
+  function cancelEditItinerary() {
+    editingItineraryId = null;
+    render();
+  }
+
+  function saveItineraryItem(id) {
+    const timeVal = document.getElementById(`edit-time-${id}`).value.trim();
+    const titleVal = document.getElementById(`edit-title-${id}`).value.trim();
+    const noteVal = document.getElementById(`edit-note-${id}`).value.trim();
+    if (!titleVal) {
+      alert('請輸入行程標題！');
+      return;
+    }
+    const target = appData.itinerary.find(i => i.id === id);
+    if (target) {
+      target.time = timeVal || '待定';
+      target.title = titleVal;
+      target.note = noteVal;
+    }
+    editingItineraryId = null;
+    saveData('行程已更新！');
+    render();
+  }
+
+  function deleteItineraryItem(id) {
+    if (confirm('確定要刪除這筆行程嗎？')) {
+      appData.itinerary = appData.itinerary.filter(i => i.id !== id);
+      editingItineraryId = null;
+      saveData('已刪除行程項目');
+      render();
+    }
+  }
+
+  function moveItinerary(index, dir) {
+    const targetIndex = index + dir;
+    if (targetIndex < 0 || targetIndex >= appData.itinerary.length) return;
+    const temp = appData.itinerary[index];
+    appData.itinerary[index] = appData.itinerary[targetIndex];
+    appData.itinerary[targetIndex] = temp;
+    saveData('已調整行程順序');
+    render();
+  }
+
+  function addNewItineraryItem() {
+    const newId = 'it-' + Date.now();
+    appData.itinerary.push({
+      id: newId,
+      time: '18:30',
+      title: '快樂賦歸',
+      note: '滿載歡笑與回憶平安回家。'
+    });
+    editingItineraryId = newId;
+    saveData('已新增行程，請編輯內容');
+    render();
+  }
+
+  function getItineraryMapUrl(item) {
+    if (!item || !item.title) return '';
+    if (item.id === 'it-1' || item.title.includes('開心出發')) {
+      return 'https://maps.app.goo.gl/eEumRFCzhw5EKaVp6?g_st=ic';
+    }
+    if (item.id === 'it-7' || item.title.includes('前往彌陀寺')) {
+      return 'https://maps.app.goo.gl/THEQPqhTGpNgn6H59?g_st=ic';
+    }
+    if (item.id === 'it-10' || item.title.includes('波尼塔') || item.title.includes('餐廳')) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('波尼塔香草花園蔬食養生餐廳');
+    }
+    return '';
+  }
+
+  // ==================== 3. 參加人數分頁（光O、莊、杜、高、謝、許，無「家」字） ====================
+  function renderParticipantsView() {
+    const totals = getTotals();
+    return `
+      <div class="page-animate flex-1 flex flex-col">
+        ${renderSubHeader('參加人數', '👨‍👩‍👧‍👦', 'bg-[#FDF0CF]', 'text-[#5C4312]')}
+
+        <main class="p-4 space-y-4 flex-1 pb-10">
+          <!-- 全員總計儀表板 -->
+          <section class="bg-gradient-to-br from-[#FFF9E8] to-[#FCE9B8] rounded-3xl p-5 border-2 border-[#EED28C] shadow-sm">
+            <h2 class="text-center font-black text-[#6B4810] text-xl mb-3">
+              全員出席人數總統計
+            </h2>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-white/95 rounded-2xl p-3 shadow-xs">
+                <div class="text-sm font-bold text-gray-500">總人數</div>
+                <div class="text-3xl font-black text-[#B84A14] mt-1">${totals.all}</div>
+              </div>
+              <div class="bg-white/95 rounded-2xl p-3 shadow-xs">
+                <div class="text-sm font-bold text-gray-500">大人</div>
+                <div class="text-3xl font-black text-[#2E5419] mt-1">${totals.adults}</div>
+              </div>
+              <div class="bg-white/95 rounded-2xl p-3 shadow-xs">
+                <div class="text-sm font-bold text-gray-500">童</div>
+                <div class="text-3xl font-black text-[#2B6596] mt-1">${totals.children}</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 六組名單卡片：光O、莊、杜、高、謝、許（絕不加「家」字） -->
+          <div class="space-y-3.5">
+            ${appData.groups.map(group => {
+              const subTotal = (Number(group.adults) || 0) + (Number(group.children) || 0);
+              return `
+                <div class="bg-white rounded-3xl p-4 shadow-sm border-2 border-[#F2E3BE]">
+                  <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                    <div class="flex items-center">
+                      <span class="min-w-[3.2rem] h-11 px-3.5 rounded-2xl bg-[#FDF0CF] text-[#6B4810] font-black text-xl flex items-center justify-center shadow-xs">
+                        ${escapeHtml(group.name)}
+                      </span>
+                    </div>
+                    <span class="px-4 py-1.5 rounded-full bg-gray-600 text-white font-black text-lg">
+                      小計 ${subTotal} 人
+                    </span>
+                  </div>
+
+                  <!-- 大人與童 加減調整器 -->
+                  <div class="grid grid-cols-2 gap-2 sm:gap-3 mt-3.5">
+                    <!-- 大人人數 -->
+                    <div class="bg-[#F9FAF6] rounded-2xl p-2.5 sm:p-3 border border-[#E5ECD9]">
+                      <div class="text-center font-black text-[#2E4D1C] text-base mb-2">大人</div>
+                      <div class="flex items-center justify-between gap-1">
+                        <button onclick="changeGroupCount('${group.id}', 'adults', -1)" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white border-2 border-[#CBD8B8] text-[#2E4D1C] font-black text-xl sm:text-2xl flex items-center justify-center active:scale-90 shadow-xs shrink-0" aria-label="減少大人">－</button>
+                        <span class="text-xl sm:text-2xl font-black text-[#1E2E14] min-w-[1.5rem] text-center">${group.adults}</span>
+                        <button onclick="changeGroupCount('${group.id}', 'adults', 1)" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#5E7D41] text-white font-black text-xl sm:text-2xl flex items-center justify-center active:scale-90 shadow-xs shrink-0" aria-label="增加大人">＋</button>
+                      </div>
+                    </div>
+
+                    <!-- 童人數 -->
+                    <div class="bg-[#F5FAFE] rounded-2xl p-2.5 sm:p-3 border border-[#D8E9F7]">
+                      <div class="text-center font-black text-[#225580] text-base mb-2">童</div>
+                      <div class="flex items-center justify-between gap-1">
+                        <button onclick="changeGroupCount('${group.id}', 'children', -1)" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white border-2 border-[#BBD8F0] text-[#225580] font-black text-xl sm:text-2xl flex items-center justify-center active:scale-90 shadow-xs shrink-0" aria-label="減少兒童">－</button>
+                        <span class="text-xl sm:text-2xl font-black text-[#163854] min-w-[1.5rem] text-center">${group.children}</span>
+                        <button onclick="changeGroupCount('${group.id}', 'children', 1)" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#4D84B4] text-white font-black text-xl sm:text-2xl flex items-center justify-center active:scale-90 shadow-xs shrink-0" aria-label="增加兒童">＋</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </main>
+      </div>
+    `;
+  }
+
+  function changeGroupCount(groupId, field, delta) {
+    const grp = appData.groups.find(g => g.id === groupId);
+    if (!grp) return;
+    const nextVal = Math.max(0, (Number(grp[field]) || 0) + delta);
+    grp[field] = nextVal;
+    saveData(`已更新「${grp.name}」人數`);
+    render();
+  }
+
+  function updateGroupNote(groupId, val) {
+    const grp = appData.groups.find(g => g.id === groupId);
+    if (!grp) return;
+    grp.note = val.trim();
+    saveData(`已更新「${grp.name}」備註`);
+  }
+
+  // ==================== 4. 天氣預報分頁（三時段分類柔和配色區隔，早中晚一目了然） ====================
+  function renderWeatherView() {
+    const w = appData.weather;
+    const periodThemes = [
+      {
+        // 上午出發：清新晨綠底色與深綠溫度標籤
+        cardBg: 'bg-[#F0F7EC]',
+        cardBorder: 'border-[#CFE3C3]',
+        divider: 'border-[#DDEBD5]',
+        titleColor: 'text-[#214517]',
+        descColor: 'text-[#395B2E]',
+        pillBg: 'bg-[#D7EAC8]',
+        pillText: 'text-[#1E4614]'
+      },
+      {
+        // 午後草原：溫暖陽光金底色與暖棕溫度標籤
+        cardBg: 'bg-[#FDF7E6]',
+        cardBorder: 'border-[#EEDB9E]',
+        divider: 'border-[#F3E5B8]',
+        titleColor: 'text-[#5C3D0E]',
+        descColor: 'text-[#73511B]',
+        pillBg: 'bg-[#F6E2A6]',
+        pillText: 'text-[#5A3908]'
+      },
+      {
+        // 傍晚寺廟：柔和暮藍底色與深海藍溫度標籤
+        cardBg: 'bg-[#EEF5FC]',
+        cardBorder: 'border-[#C7DFF4]',
+        divider: 'border-[#D7E9F8]',
+        titleColor: 'text-[#153D61]',
+        descColor: 'text-[#2C557A]',
+        pillBg: 'bg-[#CFE4F8]',
+        pillText: 'text-[#103B63]'
+      }
+    ];
+
+    return `
+      <div class="page-animate flex-1 flex flex-col">
+        ${renderSubHeader('天氣預報', '⛅', 'bg-[#DFEFFB]', 'text-[#1D4B6E]')}
+
+        <main class="p-4 space-y-4 flex-1 pb-10">
+          <!-- 當天各地三個時段天氣預報 -->
+          <section class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-sm border-2 border-[#E1EEF8] space-y-3.5">
+            <!-- 卡片頂部：標題 + 氣溫與降雨單行摘要 + 同步按鈕 -->
+            <div class="pb-3 border-b border-[#EBF3FA] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-black text-[#1E4A6E] text-xl leading-tight">當天氣溫</h3>
+                <button onclick="syncCwaLiveWeather(true)" class="px-3.5 sm:px-4 py-2 rounded-2xl bg-[#3A75A8] text-white font-black text-sm shadow-xs active:scale-95 shrink-0">
+                  ${weatherFetching ? '同步中...' : '同步氣象'}
+                </button>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                <span class="px-3 py-1.5 rounded-xl bg-[#F2F8FD] text-[#1D4B6E] font-black text-sm sm:text-base whitespace-nowrap">
+                  氣溫 ${escapeHtml(w.tempLow)}° ~ ${escapeHtml(w.tempHigh)}°C
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#F2F8FD] text-[#286394] font-black text-sm sm:text-base whitespace-nowrap">
+                  降雨 ${escapeHtml(w.rainProb)}%
+                </span>
+              </div>
+            </div>
+
+            <!-- 三個時段卡片列表（柔和分類配色：上午晨綠、午後暖金、傍晚暮藍） -->
+            <div class="space-y-3">
+              ${w.periods.map((p, idx) => {
+                const theme = periodThemes[idx] || periodThemes[0];
+                const rawTime = p.time || '';
+                const titlePart = rawTime.split(' (')[0].replace(/寺廟/g, '');
+                const clockPart = p.clock || (rawTime.includes('(') ? rawTime.split('(')[1].replace(')', '') : '');
+                const cleanClock = clockPart.replace(/\s+/g, '');
+                return `
+                  <div class="${theme.cardBg} p-3.5 rounded-2xl border-2 ${theme.cardBorder} space-y-2.5 shadow-2xs">
+                    <!-- 上方列：時段標題與時間（單行完整顯示） -->
+                    <div class="font-black ${theme.titleColor} text-lg leading-snug pb-2 border-b ${theme.divider}">
+                      ${escapeHtml(titlePart)}${cleanClock ? ` (${escapeHtml(cleanClock)})` : ''}
+                    </div>
+
+                    <!-- 下方列：左側四字狀態 + 右側高對比獨立溫度膠囊 -->
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-black ${theme.descColor} text-base">
+                        ${escapeHtml(p.desc.slice(0, 4))}
+                      </span>
+                      <span class="px-3.5 py-1.5 rounded-full ${theme.pillBg} ${theme.pillText} font-black text-base whitespace-nowrap shrink-0">
+                        ${escapeHtml(p.temp)}
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- 穿搭貼心提醒 -->
+          <section class="bg-[#F4F5F6] rounded-3xl p-4 border-2 border-[#E2E5E9] shadow-xs">
+            <div class="font-black text-[#374151] text-lg flex items-center gap-2 mb-1.5">
+              <span>🧥</span> 穿著與保暖建議
+            </div>
+            <p class="text-[#4B5563] font-bold text-base leading-relaxed">
+              ${escapeHtml(w.clothingTip)}
+            </p>
+          </section>
+        </main>
+      </div>
+    `;
+  }
+
+  function toggleWeatherEdit() {
+    editingWeather = !editingWeather;
+    render();
+  }
+
+  function saveWeatherEdit() {
+    appData.weather.location = document.getElementById('w-loc').value.trim() || appData.weather.location;
+    appData.weather.condition = document.getElementById('w-cond').value.trim() || appData.weather.condition;
+    appData.weather.tempLow = document.getElementById('w-low').value.trim() || appData.weather.tempLow;
+    appData.weather.tempHigh = document.getElementById('w-high').value.trim() || appData.weather.tempHigh;
+    appData.weather.rainProb = document.getElementById('w-rain').value.trim() || appData.weather.rainProb;
+    appData.weather.clothingTip = document.getElementById('w-tip').value.trim() || appData.weather.clothingTip;
+    editingWeather = false;
+    saveData('已更新天氣預報！');
+    render();
+  }
+
+  // ==================== 5. 攜帶物品分頁（光O、莊、杜、高、謝、許，無「家」字） ====================
+  function renderPackingView() {
+    const activeGroup = appData.groups.find(g => g.id === activePackingGroupId) || appData.groups[0];
+    const items = appData.packingByGroup[activeGroup.id] || [];
+    const checkedCount = items.filter(i => i.checked).length;
+
+    return `
+      <div class="page-animate flex-1 flex flex-col">
+        ${renderSubHeader('攜帶物品', '🎒', 'bg-[#EDE3F6]', 'text-[#4A2E66]')}
+
+        <main class="p-4 space-y-4 flex-1 pb-10">
+          <!-- 六組切換分頁列：光O、莊、杜、高、謝、許（絕不加「家」字） -->
+          <div>
+            <div class="text-sm font-black text-[#583B75] mb-2 px-1">請點選準備物品清單：</div>
+            <div class="grid grid-cols-3 gap-2">
+              ${appData.groups.map(g => {
+                const isSelected = g.id === activeGroup.id;
+                const gItems = appData.packingByGroup[g.id] || [];
+                const gDone = gItems.filter(i => i.checked).length;
+                return `
+                  <button
+                    onclick="selectPackingGroup('${g.id}')"
+                    class="py-3 px-2 rounded-2xl font-black text-lg transition active:scale-95 flex flex-col items-center justify-center border-2 ${
+                      isSelected
+                        ? 'bg-[#6D4C8C] text-white border-[#543770] shadow-md'
+                        : 'bg-white text-[#3F2954] border-[#E4D7F0]'
+                    }"
+                  >
+                    <span>${escapeHtml(g.name)}</span>
+                    <span class="text-xs font-bold mt-0.5 ${isSelected ? 'text-[#E9DCF5]' : 'text-gray-500'}">
+                      ${gDone}/${gItems.length} 已備齊
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 當前單位物品清單卡片 -->
+          <section class="bg-white rounded-3xl p-4 shadow-sm border-2 border-[#E3D5F0] space-y-3.5">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3.5 py-1 rounded-full bg-[#EDE3F6] text-[#4A2E66] font-black text-xl">
+                  ${escapeHtml(activeGroup.name)}
+                </span>
+                <span class="font-black text-gray-700 text-lg">的準備清單</span>
+              </div>
+              <span class="font-black text-[#6D4C8C] text-base">
+                完成 ${checkedCount} / ${items.length}
+              </span>
+            </div>
+
+            <!-- 物品勾選列表 -->
+            <div class="space-y-2.5">
+              ${items.length === 0 ? `
+                <div class="text-center py-6 text-gray-400 font-bold">目前尚無物品，請從下方新增！</div>
+              ` : items.map(item => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border-2 transition ${
+                  item.checked ? 'bg-[#F4F8F0] border-[#CFE0BE]' : 'bg-[#FAF8FC] border-[#EAE1F2]'
+                }">
+                  <button onclick="togglePackingItem('${activeGroup.id}', '${item.id}')" class="flex items-center gap-3 flex-1 text-left">
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-lg shrink-0 ${
+                      item.checked ? 'bg-[#5E7D41] text-white' : 'bg-white border-2 border-[#BFA8D4] text-transparent'
+                    }">✓</span>
+                    <span class="font-black text-lg leading-snug ${item.checked ? 'line-through text-gray-400' : 'text-[#2B2233]'}">
+                      ${escapeHtml(item.text)}
+                    </span>
+                  </button>
+                  <button onclick="deletePackingItem('${activeGroup.id}', '${item.id}')" class="w-9 h-9 rounded-xl bg-white text-gray-400 hover:text-red-500 flex items-center justify-center font-bold shrink-0" aria-label="刪除物品">
+                    ✕
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- 新增自訂物品（左右固定對齊不溢出） -->
+            <form onsubmit="handleAddPackingSubmit(event, '${activeGroup.id}')" class="flex items-stretch gap-2 pt-2 w-full">
+              <input
+                id="new-pack-input"
+                type="text"
+                placeholder="輸入物品＋人名"
+                class="flex-1 min-w-0 w-full px-3.5 py-3 rounded-2xl bg-[#F8F5FB] border-2 border-[#D8C6E8] font-bold text-[#2D2138] focus:outline-none focus:border-[#6D4C8C]"
+              />
+              <button type="submit" class="px-4 py-3 rounded-2xl bg-[#6D4C8C] text-white font-black text-base shadow shrink-0 whitespace-nowrap active:scale-95">
+                ＋新增
+              </button>
+            </form>
+          </section>
+        </main>
+      </div>
+    `;
+  }
+
+  function selectPackingGroup(groupId) {
+    activePackingGroupId = groupId;
+    render();
+  }
+
+  function togglePackingItem(groupId, itemId) {
+    const list = appData.packingByGroup[groupId] || [];
+    const target = list.find(i => i.id === itemId);
+    if (target) {
+      target.checked = !target.checked;
+      saveData('');
+      render();
+    }
+  }
+
+  function deletePackingItem(groupId, itemId) {
+    appData.packingByGroup[groupId] = (appData.packingByGroup[groupId] || []).filter(i => i.id !== itemId);
+    saveData('已移除物品');
+    render();
+  }
+
+  function handleAddPackingSubmit(e, groupId) {
+    e.preventDefault();
+    const input = document.getElementById('new-pack-input');
+    const val = input.value.trim();
+    if (!val) return;
+    if (!appData.packingByGroup[groupId]) appData.packingByGroup[groupId] = [];
+    appData.packingByGroup[groupId].push({
+      id: 'pk-' + Date.now(),
+      text: val,
+      checked: false
+    });
+    saveData('已加入攜帶物品！');
+    render();
+  }
+
+  function quickAddPackingItem(groupId, text) {
+    if (!appData.packingByGroup[groupId]) appData.packingByGroup[groupId] = [];
+    const exists = appData.packingByGroup[groupId].some(i => i.text === text);
+    if (exists) {
+      showToast('清單中已經有這項物品囉！');
+      return;
+    }
+    appData.packingByGroup[groupId].push({
+      id: 'pk-' + Date.now(),
+      text: text,
+      checked: false
+    });
+    saveData(`已加入「${text}」`);
+    render();
+  }
+
+  // ==================== HTML 安全跳脫 ====================
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  // ==================== 主渲染進入點 ====================
+  function render() {
+    const appEl = document.getElementById('app');
+    if (!appEl) return;
+
+    if (currentTab === 'home') {
+      appEl.innerHTML = renderHomeView();
+    } else if (currentTab === 'itinerary') {
+      appEl.innerHTML = renderItineraryView();
+    } else if (currentTab === 'participants') {
+      appEl.innerHTML = renderParticipantsView();
+    } else if (currentTab === 'weather') {
+      appEl.innerHTML = renderWeatherView();
+    } else if (currentTab === 'packing') {
+      appEl.innerHTML = renderPackingView();
+    }
+  }
+
+  // ==================== 啟動應用程式 ====================
+  window.onload = function () {
+    render();
+  };
+</script>
+</body>
+</html>
