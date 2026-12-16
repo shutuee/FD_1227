@@ -357,6 +357,94 @@
   let editingReminder = false;
   let weatherFetching = false;
 
+  // ==================== Google 試算表同步 ====================
+  // 部署 Apps Script 後，把網頁應用程式網址貼在這裡（結尾是 /exec）
+  const SYNC_API_URL = '請貼上AppsScript部署網址';
+  const SYNC_TOKEN = ''; // 有在 Code.gs 設定 EDIT_TOKEN 才需要填一樣的
+  let cloudVersion = 0;
+  let pushTimer = null;
+  let pushing = false;
+  let pushQueued = false;
+
+  function syncEnabled() {
+    return SYNC_API_URL && SYNC_API_URL.indexOf('http') === 0;
+  }
+
+  function isEditing() {
+    return !!(editingItineraryId || editingReminder || editingWeather);
+  }
+
+  async function pullCloud() {
+    if (!syncEnabled() || pushing || pushTimer) return;
+    try {
+      const res = await fetch(SYNC_API_URL + '?t=' + Date.now());
+      const json = await res.json();
+      if (!json.ok) return;
+      if (json.version === 0 || !json.data) {
+        // 試算表還是空的：用目前這台的資料當第一版（請由管理者先開啟一次）
+        pushCloud();
+        return;
+      }
+      if (json.version > cloudVersion && !isEditing()) {
+        cloudVersion = json.version;
+        appData = { ...DEFAULT_DATA, ...json.data };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        render();
+      }
+    } catch (e) {
+      console.warn('雲端同步讀取失敗', e);
+    }
+  }
+
+  function schedulePush() {
+    if (!syncEnabled()) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () { pushTimer = null; pushCloud(); }, 600);
+  }
+
+  async function pushCloud() {
+    if (!syncEnabled()) return;
+    if (pushing) { pushQueued = true; return; }
+    pushing = true;
+    try {
+      const res = await fetch(SYNC_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ token: SYNC_TOKEN, baseVersion: cloudVersion, data: appData })
+      });
+      const json = await res.json();
+      if (json.ok) {
+        cloudVersion = json.version;
+      } else if (json.conflict) {
+        cloudVersion = json.version;
+        if (json.data) {
+          appData = { ...DEFAULT_DATA, ...json.data };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          render();
+        }
+        showToast('別人剛更新了，已載入最新版，請再改一次');
+      }
+    } catch (e) {
+      console.warn('雲端同步寫入失敗', e);
+      showToast('同步失敗，請檢查網路後再改一次');
+    } finally {
+      pushing = false;
+      // 寫入途中又有新編輯（例如連續按人數 +/-）：補送一次，避免最後一次修改沒同步
+      if (pushQueued) {
+        pushQueued = false;
+        pushCloud();
+      }
+    }
+  }
+
+  function startCloudSync() {
+    if (!syncEnabled()) return;
+    pullCloud();
+    setInterval(function () {
+      if (!document.hidden) pullCloud();
+    }, 8000);
+  }
+
   // ==================== 自動同步嘉義番路（愛情大草原／彌陀寺）最新氣象資料 ====================
   function mapWeatherCodeToZh(code) {
     if (code === 0) return '晴朗無雲';
@@ -443,7 +531,7 @@
           ];
         }
 
-        saveData(manual ? '已更新嘉義番路最新氣象！' : '');
+        saveData(manual ? '已更新嘉義番路最新氣象！' : '', { skipSync: true });
       }
     } catch (err) {
       if (manual) showToast('目前離線，顯示已儲存預報');
@@ -466,10 +554,11 @@
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
 
-  function saveData(msg = '已自動儲存！') {
+  function saveData(msg = '已自動儲存！', opts = {}) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       if (msg) showToast(msg);
+      if (!opts.skipSync) schedulePush();
     } catch (e) {
       console.warn('儲存資料失敗', e);
     }
@@ -482,6 +571,7 @@
       editingItineraryId = null;
       editingWeather = false;
       editingReminder = false;
+      saveData('');
       render();
       showToast('已恢復為預設內容');
     }
@@ -1425,6 +1515,7 @@
   // ==================== 啟動應用程式 ====================
   window.onload = function () {
     render();
+    startCloudSync();
   };
 </script>
 </body>
