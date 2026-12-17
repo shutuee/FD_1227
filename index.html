@@ -341,10 +341,13 @@
       ]
     },
     commonSuggestions: [
-      '野餐墊',
+      '桌子',
       '椅子',
-      '餅乾',
-      '飲料'
+      '野餐墊',
+      '喇叭麥克風',
+      '紙碗+免洗筷',
+      '夾子',
+      '湯匙'
     ]
   };
 
@@ -1425,6 +1428,24 @@
                 ＋新增
               </button>
             </form>
+          </section>
+
+          <!-- 快速新增選項 -->
+          <section class="bg-white rounded-3xl p-4 shadow-sm border-2 border-[#E3D5F0] space-y-3">
+            <div class="font-black text-[#4A2E66] text-base">
+              快速新增選項
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${['桌子', '椅子', '野餐墊', '喇叭麥克風', '紙碗+免洗筷', '夾子', '湯匙'].map(itemName => `
+                <button
+                  type="button"
+                  onclick="quickAddPackingItem('${activeGroup.id}', '${itemName}')"
+                  class="px-3.5 py-2 rounded-full bg-[#F5EFFA] hover:bg-[#EDE3F6] border-2 border-[#D8C6E8] text-[#4A2E66] font-black text-base active:scale-95 transition"
+                >
+                  ＋ ${itemName}
+                </button>
+              `).join('')}
+            </div>
           </section>
         </main>
       </div>
