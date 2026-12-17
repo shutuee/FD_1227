@@ -72,19 +72,19 @@
     .title-handwritten {
       font-family: 'Taipei Sans TC Beta', 'Taipei Sans TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
       font-weight: 900;
-      font-size: clamp(2.15rem, 11vw, 3rem);
+      font-size: clamp(2.6rem, 13.8vw, 3.6rem);
       color: #234715;
       letter-spacing: 0.03em;
-      -webkit-text-stroke: 4px #FFFFFF;
+      -webkit-text-stroke: 4.5px #FFFFFF;
       paint-order: stroke fill;
       filter: drop-shadow(0 3px 6px rgba(20, 42, 12, 0.28))
               drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
     }
 
-    /* 頂部風景橫幅區（高度隨手機視窗彈性調整） */
+    /* 頂部風景橫幅區（高度隨手機視窗彈性調整，容納放大主標題與三格倒數計時器） */
     .hero-banner {
       position: relative;
-      height: clamp(295px, 42vh, 345px);
+      height: clamp(345px, 48vh, 405px);
       overflow: hidden;
       background-color: #8FC865;
       flex-shrink: 0;
@@ -220,6 +220,7 @@
     dateLabel: '12/27 (日)',
     mainTitle: '嘉人有約',
     subTitle: '一日相聚 幸福相伴',
+    lastUpdated: '',
     reminderText: '整體時間都有預留一些彈性，讓大家可以慢慢走、不用趕行程，若有太長的空檔時間，當天大家依實際狀況隨時調整。',
     footerBlessing: '期待與您共度美好的一天！',
     itinerary: [
@@ -391,8 +392,12 @@
       if (json.version > cloudVersion && !isEditing()) {
         cloudVersion = json.version;
         appData = { ...DEFAULT_DATA, ...json.data };
+        if (json.data && json.data.lastUpdated) {
+          appData.lastUpdated = json.data.lastUpdated;
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         render();
+        updateLastUpdatedLabels();
       }
     } catch (e) {
       console.warn('雲端同步讀取失敗', e);
@@ -549,18 +554,54 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return { ...DEFAULT_DATA, ...parsed };
+        const merged = { ...DEFAULT_DATA, ...parsed };
+        if (!merged.lastUpdated) {
+          merged.lastUpdated = formatUpdateTime(new Date());
+        }
+        return merged;
       }
     } catch (e) {
       console.warn('讀取儲存資料失敗', e);
     }
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    fresh.lastUpdated = formatUpdateTime(new Date());
+    return fresh;
+  }
+
+  function formatUpdateTime(dateObj = new Date()) {
+    const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const min = String(d.getMinutes()).padStart(2, '0');
+    return `${mm}/${dd} ${hh}:${min}`;
+  }
+
+  function renderLastUpdatedLabel() {
+    const ts = escapeHtml(appData.lastUpdated || '尚未紀錄');
+    return `<div class="last-updated-label text-center text-xs font-bold text-[#7C8272] tracking-wide pt-1 whitespace-nowrap">資料最後更新：${ts}</div>`;
+  }
+
+  function updateLastUpdatedLabels() {
+    const text = `資料最後更新：${appData.lastUpdated || '尚未紀錄'}`;
+    document.querySelectorAll('.last-updated-label').forEach(el => {
+      el.textContent = text;
+    });
   }
 
   function saveData(msg = '已自動儲存！', opts = {}) {
     try {
+      if (!opts.skipSync) {
+        appData.lastUpdated = formatUpdateTime(new Date());
+        updateLastUpdatedLabels();
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      if (msg) showToast(msg);
+      if (msg) {
+        const toastMsg = (!opts.skipSync && appData.lastUpdated)
+          ? `${msg}（${appData.lastUpdated}）`
+          : msg;
+        showToast(toastMsg);
+      }
       if (!opts.skipSync) schedulePush();
     } catch (e) {
       console.warn('儲存資料失敗', e);
@@ -782,9 +823,9 @@
             </div>
 
             <!-- 主標題（台北黑體風格 + 左側黃色三道小光芒） -->
-            <div class="relative mt-2 inline-block px-2 py-0.5 max-w-full">
+            <div class="relative mt-2.5 inline-block px-2 py-0.5 max-w-full">
               <div class="absolute inset-0 bg-white/65 blur-xl rounded-full pointer-events-none"></div>
-              <svg class="w-6 h-6 sm:w-8 sm:h-8 text-[#F7DC6F] absolute -left-3 sm:-left-5 -top-2.5 z-10" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+              <svg class="w-7 h-7 sm:w-9 sm:h-9 text-[#F7DC6F] absolute -left-3.5 sm:-left-6 -top-3 z-10" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
                 <line x1="8" y1="22" x2="2" y2="18"/>
                 <line x1="15" y1="14" x2="11" y2="6"/>
                 <line x1="24" y1="11" x2="23" y2="3"/>
@@ -797,6 +838,27 @@
             <!-- 半透明米白膠囊副標題 -->
             <div class="mt-1.5 inline-block bg-[#F7F4E8]/90 backdrop-blur-xs text-[#2E3D22] font-bold px-4 sm:px-5 py-1 rounded-full shadow-xs text-[0.88rem] sm:text-[0.95rem] tracking-wider sm:tracking-widest max-w-[92vw] truncate">
               ${appData.subTitle}
+            </div>
+
+            <!-- 三格即時倒數計時器（左：距離出發、中：天數、右：小時） -->
+            <div class="relative z-20 mt-2.5 flex items-stretch justify-center gap-2 sm:gap-2.5">
+              <!-- 左格：距離出發文字 -->
+              <div class="bg-[#5E7D41]/95 border-2 border-white/80 rounded-2xl px-3 sm:px-3.5 py-1.5 shadow-md flex flex-col items-center justify-center leading-tight min-w-[4.2rem]">
+                <span id="cd-label-top" class="text-white font-black text-[0.92rem] sm:text-[1rem] tracking-widest">距離</span>
+                <span id="cd-label-bottom" class="text-[#FFF3C4] font-black text-[0.92rem] sm:text-[1rem] tracking-widest">出發</span>
+              </div>
+
+              <!-- 中格：剩餘天數 -->
+              <div class="bg-white/95 border-2 border-[#CFE3C3] rounded-2xl px-3 sm:px-4 py-1 shadow-md flex flex-col items-center justify-center min-w-[3.7rem] sm:min-w-[4.2rem]">
+                <span id="cd-days" class="text-[#234715] font-black text-[clamp(1.65rem,7.5vw,2.15rem)] leading-none tabular-nums">${getCountdownParts().days}</span>
+                <span class="text-[#4A6B35] font-bold text-[11px] sm:text-xs mt-0.5 leading-tight">天</span>
+              </div>
+
+              <!-- 右格：剩餘小時 -->
+              <div class="bg-white/95 border-2 border-[#CFE3C3] rounded-2xl px-3 sm:px-4 py-1 shadow-md flex flex-col items-center justify-center min-w-[3.7rem] sm:min-w-[4.2rem]">
+                <span id="cd-hours" class="text-[#234715] font-black text-[clamp(1.65rem,7.5vw,2.15rem)] leading-none tabular-nums">${getCountdownParts().hours}</span>
+                <span class="text-[#4A6B35] font-bold text-[11px] sm:text-xs mt-0.5 leading-tight">時</span>
+              </div>
             </div>
           </div>
 
@@ -954,6 +1016,7 @@
             <span>${appData.footerBlessing}</span>
             <span class="text-[#6D944B]">♡</span>
           </footer>
+          ${renderLastUpdatedLabel()}
         </main>
       </div>
     `;
@@ -1046,6 +1109,7 @@
           <button onclick="addNewItineraryItem()" class="w-full py-4 rounded-2xl bg-white border-2 border-dashed border-[#6D944B] text-[#3B5E22] font-black text-lg flex items-center justify-center gap-2 shadow-xs active:scale-98 transition">
             <span class="text-2xl">＋</span> 新增一筆行程項目
           </button>
+          ${renderLastUpdatedLabel()}
         </main>
       </div>
     `;
@@ -1198,6 +1262,7 @@
               `;
             }).join('')}
           </div>
+          ${renderLastUpdatedLabel()}
         </main>
       </div>
     `;
@@ -1319,6 +1384,7 @@
               ${escapeHtml(w.clothingTip)}
             </p>
           </section>
+          ${renderLastUpdatedLabel()}
         </main>
       </div>
     `;
@@ -1447,6 +1513,7 @@
               `).join('')}
             </div>
           </section>
+          ${renderLastUpdatedLabel()}
         </main>
       </div>
     `;
@@ -1515,6 +1582,63 @@
       .replace(/'/g, '&#039;');
   }
 
+  // ==================== 活動即時倒數計時邏輯 ====================
+  const EVENT_START_MS = new Date('2026-12-27T09:00:00+08:00').getTime();
+  const EVENT_END_DAY_MS = new Date('2026-12-28T00:00:00+08:00').getTime();
+  let countdownTimer = null;
+
+  function getCountdownParts() {
+    const now = Date.now();
+    const diff = EVENT_START_MS - now;
+
+    if (diff > 0) {
+      const totalMinutes = Math.floor(diff / 60000);
+      const days = Math.floor(totalMinutes / (60 * 24));
+      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+      return {
+        labelTop: '距離',
+        labelBottom: '出發',
+        days: String(days),
+        hours: String(hours)
+      };
+    }
+
+    if (now < EVENT_END_DAY_MS) {
+      return {
+        labelTop: '活動',
+        labelBottom: '開始',
+        days: '0',
+        hours: '0'
+      };
+    }
+
+    return {
+      labelTop: '活動',
+      labelBottom: '圓滿',
+      days: '0',
+      hours: '0'
+    };
+  }
+
+  function updateCountdownDisplay() {
+    const parts = getCountdownParts();
+    const topEl = document.getElementById('cd-label-top');
+    const bottomEl = document.getElementById('cd-label-bottom');
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+
+    if (topEl) topEl.textContent = parts.labelTop;
+    if (bottomEl) bottomEl.textContent = parts.labelBottom;
+    if (daysEl) daysEl.textContent = parts.days;
+    if (hoursEl) hoursEl.textContent = parts.hours;
+  }
+
+  function startCountdownTimer() {
+    updateCountdownDisplay();
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(updateCountdownDisplay, 60000);
+  }
+
   // ==================== 主渲染進入點 ====================
   function render() {
     const appEl = document.getElementById('app');
@@ -1536,6 +1660,7 @@
   // ==================== 啟動應用程式 ====================
   window.onload = function () {
     render();
+    startCountdownTimer();
     startCloudSync();
   };
 </script>
