@@ -357,6 +357,7 @@
   let currentTab = 'home';
   let activePackingGroupId = 'g-1';
   let editingItineraryId = null;
+  let editingPackingItemId = null;
   let editingWeather = false;
   let editingReminder = false;
   let weatherFetching = false;
@@ -375,7 +376,7 @@
   }
 
   function isEditing() {
-    return !!(editingItineraryId || editingReminder || editingWeather);
+    return !!(editingItineraryId || editingPackingItemId || editingReminder || editingWeather);
   }
 
   async function pullCloud() {
@@ -613,6 +614,7 @@
       localStorage.removeItem(STORAGE_KEY);
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
       editingItineraryId = null;
+      editingPackingItemId = null;
       editingWeather = false;
       editingReminder = false;
       saveData('');
@@ -653,6 +655,7 @@
   function navigate(tab) {
     currentTab = tab;
     editingItineraryId = null;
+    editingPackingItemId = null;
     editingWeather = false;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -977,8 +980,8 @@
                   貼心提醒
                 </span>
               </div>
-              <button onclick="toggleReminderEdit()" class="text-xs font-bold text-[#3C6627] bg-white/80 px-3 py-1 rounded-full border border-[#C9D4B8] active:scale-95">
-                ${editingReminder ? '完成' : '編輯'}
+              <button onclick="toggleReminderEdit()" class="${editingReminder ? 'text-xs font-bold text-white bg-[#5E7D41] px-3 py-1 rounded-full' : 'w-8 h-8 rounded-full text-[#3C6627] bg-white/85 border border-[#C9D4B8] flex items-center justify-center'} active:scale-95 transition shadow-2xs" title="${editingReminder ? '完成' : '編輯貼心提醒'}" aria-label="${editingReminder ? '完成' : '編輯貼心提醒'}">
+                ${editingReminder ? '完成' : '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16.862 4.487l2.651 2.651L7.5 19.15l-3.5.85.85-3.5L16.862 4.487z"/></svg>'}
               </button>
             </div>
 
@@ -1092,8 +1095,10 @@
                             </svg>
                           </a>
                         ` : ''}
-                        <button onclick="startEditItinerary('${item.id}')" class="px-3.5 h-9 rounded-xl bg-[#F3F6EE] text-[#3F6326] font-bold text-sm flex items-center justify-center active:scale-90">
-                          編輯
+                        <button onclick="startEditItinerary('${item.id}')" class="w-8 h-8 rounded-xl bg-[#F3F6EE] border border-[#DCE6CE] text-[#3F6326] flex items-center justify-center active:scale-90 transition shadow-2xs" title="編輯行程" aria-label="編輯行程">
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M16.862 4.487l2.651 2.651L7.5 19.15l-3.5.85.85-3.5L16.862 4.487z"/>
+                          </svg>
                         </button>
                       </div>
                     </div>
@@ -1463,21 +1468,46 @@
             <div class="space-y-2.5">
               ${items.length === 0 ? `
                 <div class="text-center py-6 text-gray-400 font-bold">目前尚無物品，請從下方新增！</div>
-              ` : items.map(item => `
+              ` : items.map(item => editingPackingItemId === item.id ? `
+                <form onsubmit="saveEditPackingItem(event, '${activeGroup.id}', '${item.id}')" class="flex flex-col gap-2 p-3 rounded-2xl border-2 border-[#6D4C8C] bg-[#FAF8FC]">
+                  <input
+                    id="edit-pack-input-${item.id}"
+                    type="text"
+                    value="${escapeHtml(item.text)}"
+                    placeholder="輸入物品＋人名"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#D8C6E8] font-bold text-[#2D2138] focus:outline-none focus:border-[#6D4C8C]"
+                  />
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#6D4C8C] text-white font-black text-sm shadow-2xs active:scale-95">
+                      ✓ 儲存
+                    </button>
+                    <button type="button" onclick="cancelEditPackingItem()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm active:scale-95">
+                      取消
+                    </button>
+                  </div>
+                </form>
+              ` : `
                 <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border-2 transition ${
                   item.checked ? 'bg-[#F4F8F0] border-[#CFE0BE]' : 'bg-[#FAF8FC] border-[#EAE1F2]'
                 }">
-                  <button onclick="togglePackingItem('${activeGroup.id}', '${item.id}')" class="flex items-center gap-3 flex-1 text-left">
+                  <button onclick="togglePackingItem('${activeGroup.id}', '${item.id}')" class="flex items-center gap-3 flex-1 min-w-0 text-left">
                     <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-lg shrink-0 ${
                       item.checked ? 'bg-[#5E7D41] text-white' : 'bg-white border-2 border-[#BFA8D4] text-transparent'
                     }">✓</span>
-                    <span class="font-black text-lg leading-snug ${item.checked ? 'line-through text-gray-400' : 'text-[#2B2233]'}">
+                    <span class="font-black text-lg leading-snug break-words ${item.checked ? 'line-through text-gray-400' : 'text-[#2B2233]'}">
                       ${escapeHtml(item.text)}
                     </span>
                   </button>
-                  <button onclick="deletePackingItem('${activeGroup.id}', '${item.id}')" class="w-9 h-9 rounded-xl bg-white text-gray-400 hover:text-red-500 flex items-center justify-center font-bold shrink-0" aria-label="刪除物品">
-                    ✕
-                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="startEditPackingItem('${item.id}')" class="w-8 h-8 rounded-xl bg-white border border-[#D8C6E8] text-[#583B75] flex items-center justify-center active:scale-90 transition shadow-2xs" title="編輯物品" aria-label="編輯物品">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M16.862 4.487l2.651 2.651L7.5 19.15l-3.5.85.85-3.5L16.862 4.487z"/>
+                      </svg>
+                    </button>
+                    <button onclick="deletePackingItem('${activeGroup.id}', '${item.id}')" class="w-9 h-9 rounded-xl bg-white text-gray-400 hover:text-red-500 flex items-center justify-center font-bold shrink-0" aria-label="刪除物品">
+                      ✕
+                    </button>
+                  </div>
                 </div>
               `).join('')}
             </div>
@@ -1521,6 +1551,41 @@
 
   function selectPackingGroup(groupId) {
     activePackingGroupId = groupId;
+    editingPackingItemId = null;
+    render();
+  }
+
+  function startEditPackingItem(itemId) {
+    editingPackingItemId = itemId;
+    render();
+    const input = document.getElementById(`edit-pack-input-${itemId}`);
+    if (input) {
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+  }
+
+  function cancelEditPackingItem() {
+    editingPackingItemId = null;
+    render();
+  }
+
+  function saveEditPackingItem(e, groupId, itemId) {
+    e.preventDefault();
+    const input = document.getElementById(`edit-pack-input-${itemId}`);
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) {
+      showToast('請輸入物品名稱！');
+      return;
+    }
+    const list = appData.packingByGroup[groupId] || [];
+    const target = list.find(i => i.id === itemId);
+    if (target) {
+      target.text = val;
+    }
+    editingPackingItemId = null;
+    saveData('已更新攜帶物品！');
     render();
   }
 
@@ -1536,6 +1601,7 @@
 
   function deletePackingItem(groupId, itemId) {
     appData.packingByGroup[groupId] = (appData.packingByGroup[groupId] || []).filter(i => i.id !== itemId);
+    if (editingPackingItemId === itemId) editingPackingItemId = null;
     saveData('已移除物品');
     render();
   }
