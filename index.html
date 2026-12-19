@@ -80,11 +80,11 @@
       filter: drop-shadow(0 3px 6px rgba(20, 42, 12, 0.28))
               drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
     }
-
-    /* 頂部風景橫幅區（高度隨手機視窗彈性調整，容納放大主標題與三格倒數計時器） */
+    /* 頂部風景橫幅區（自適應最小高度與底部留白，確保安卓手機或系統字體放大時倒數計時器絕不被波浪線裁切或遮擋） */
     .hero-banner {
       position: relative;
-      height: clamp(345px, 48vh, 405px);
+      min-height: clamp(360px, 48vh, 420px);
+      padding-bottom: 58px;
       overflow: hidden;
       background-color: #8FC865;
       flex-shrink: 0;
@@ -799,6 +799,8 @@
               src="IMG_0587_5.webp"
               alt="愛情大草原公園實景"
               class="hero-photo-layer"
+              style="opacity: 0;"
+              onload="this.style.opacity = '1';"
               onerror="if(!this.dataset.step){this.dataset.step='1';this.src='IMG_0587_4.webp';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='IMG_0587.webp';}else{this.style.display='none';}"
             />
           </div>
@@ -1203,10 +1205,10 @@
         ${renderSubHeader('參加人數', '👨‍👩‍👧‍👦', 'bg-[#FDF0CF]', 'text-[#5C4312]')}
 
         <main class="p-4 space-y-4 flex-1 pb-10">
-          <!-- 全員總計儀表板 -->
+          <!-- 統計儀表板 -->
           <section class="bg-gradient-to-br from-[#FFF9E8] to-[#FCE9B8] rounded-3xl p-5 border-2 border-[#EED28C] shadow-sm">
             <h2 class="text-center font-black text-[#6B4810] text-xl mb-3">
-              全員出席人數總統計
+              出席人數統計
             </h2>
             <div class="grid grid-cols-3 gap-2.5 text-center">
               <div class="bg-white/95 rounded-2xl p-3 shadow-xs">
@@ -1441,8 +1443,9 @@
                     }"
                   >
                     <span>${escapeHtml(g.name)}</span>
-                    <span class="text-xs font-bold mt-0.5 ${isSelected ? 'text-[#E9DCF5]' : 'text-gray-500'}">
-                      ${gDone}/${gItems.length} 已備齊
+                    <span class="text-xs font-bold mt-0.5 leading-tight ${isSelected ? 'text-[#E9DCF5]' : 'text-gray-500'}">
+                      <span class="block">${gDone}/${gItems.length}</span>
+                      <span class="block whitespace-nowrap">已備齊</span>
                     </span>
                   </button>
                 `;
