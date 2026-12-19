@@ -83,8 +83,10 @@
     /* 頂部風景橫幅區（自適應最小高度與底部留白，確保安卓手機或系統字體放大時倒數計時器絕不被波浪線裁切或遮擋） */
     .hero-banner {
       position: relative;
+      display: flex;
+      flex-direction: column;
       min-height: clamp(360px, 48vh, 420px);
-      padding-bottom: 58px;
+      padding-bottom: 24px;
       overflow: hidden;
       background-color: #8FC865;
       flex-shrink: 0;
@@ -815,7 +817,7 @@
           </div>
 
           <!-- 日期膠囊 + 台北黑體主標題 + 米白副標膠囊 -->
-          <div class="relative z-20 flex flex-col items-center text-center px-3 pt-1">
+          <div class="relative z-20 flex-1 flex flex-col items-center text-center px-3 pt-1">
             <!-- 日期綠色膠囊 -->
             <div class="inline-flex items-center gap-1.5 bg-[#5E7D41] text-white font-black px-4 py-1 rounded-full shadow-md text-base sm:text-lg tracking-wide">
               <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -845,8 +847,8 @@
               ${appData.subTitle}
             </div>
 
-            <!-- 三格即時倒數計時器（左：距離出發、中：天數、右：小時） -->
-            <div class="relative z-20 mt-2.5 flex items-stretch justify-center gap-2 sm:gap-2.5">
+            <!-- 三格即時倒數計時器（左：距離出發、中：天數、右：小時），置於草地底部波浪上方 -->
+            <div class="relative z-20 mt-auto pt-4 flex items-stretch justify-center gap-2 sm:gap-2.5">
               <!-- 左格：距離出發文字 -->
               <div class="bg-[#5E7D41]/95 border-2 border-white/80 rounded-2xl px-3 sm:px-3.5 py-1.5 shadow-md flex flex-col items-center justify-center leading-tight min-w-[4.2rem]">
                 <span id="cd-label-top" class="text-white font-black text-[0.92rem] sm:text-[1rem] tracking-widest">距離</span>
@@ -1234,7 +1236,7 @@
                 <div class="bg-white rounded-3xl p-4 shadow-sm border-2 border-[#F2E3BE]">
                   <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                     <div class="flex items-center">
-                      <span class="min-w-[3.2rem] h-11 px-3.5 rounded-2xl bg-[#FDF0CF] text-[#6B4810] font-black text-xl flex items-center justify-center shadow-xs">
+                      <span class="min-w-[3.6rem] h-12 px-4 rounded-2xl bg-[#FDF0CF] text-[#6B4810] font-black text-2xl flex items-center justify-center shadow-xs leading-none">
                         ${escapeHtml(group.name)}
                       </span>
                     </div>
@@ -1442,7 +1444,7 @@
                         : 'bg-white text-[#3F2954] border-[#E4D7F0]'
                     }"
                   >
-                    <span>${escapeHtml(g.name)}</span>
+                    <span class="text-2xl leading-tight">${escapeHtml(g.name)}</span>
                     <span class="text-xs font-bold mt-0.5 leading-tight ${isSelected ? 'text-[#E9DCF5]' : 'text-gray-500'}">
                       <span class="block">${gDone}/${gItems.length}</span>
                       <span class="block whitespace-nowrap">已備齊</span>
@@ -1457,7 +1459,7 @@
           <section class="bg-white rounded-3xl p-4 shadow-sm border-2 border-[#E3D5F0] space-y-3.5">
             <div class="flex items-center justify-between border-b border-gray-100 pb-3">
               <div class="flex items-center gap-2">
-                <span class="px-3.5 py-1 rounded-full bg-[#EDE3F6] text-[#4A2E66] font-black text-xl">
+                <span class="px-4 py-1 rounded-full bg-[#EDE3F6] text-[#4A2E66] font-black text-2xl leading-tight">
                   ${escapeHtml(activeGroup.name)}
                 </span>
                 <span class="font-black text-gray-700 text-lg">的準備清單</span>
